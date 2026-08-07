@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>To-Do Application</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>To-Do Application</h1>
+    <p class="subtitle">Organize your daily tasks efficiently</p>
+
+    <form th:action="@{/add}" th:object="${task}" method="post">
+
+        <input
+                type="text"
+                th:field="*{title}"
+                placeholder="Enter a task..."
+                required>
+
+        <button class="add-btn" type="submit">
+            +
+        </button>
+
+    </form>
+
+    <div th:if="${#lists.isEmpty(tasks)}">
+        <p style="text-align:center;color:gray;">
+            No tasks available. Add your first task!
+        </p>
+    </div>
+
+    <ul>
+
+        <li th:each="task : ${tasks}">
+
+            <a class="task"
+               th:href="@{/toggle/{id}(id=${task.id})}">
+
+                <span
+                        th:style="${task.completed} ? 'text-decoration: line-through;color:gray;' : ''"
+                        th:text="${task.title}">
+                </span>
+
+            </a>
+
+            <div class="action-buttons">
+
+                <a th:href="@{/edit/{id}(id=${task.id})}">
+                    <button class="edit-btn">
+                        Edit
+                    </button>
+                </a>
+
+                <a th:href="@{/delete/{id}(id=${task.id})}">
+                    <button class="delete-btn">
+                        Delete
+                    </button>
+                </a>
+
+            </div>
+
+        </li>
+
+    </ul>
+
+    <footer class="footer">
+        Developed by <strong>Rajashre Rajesware R B</strong>
+    </footer>
+
+</div>
+
+</body>
+
+</html>
