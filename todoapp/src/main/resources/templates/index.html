@@ -7,6 +7,7 @@
     <link rel="stylesheet" th:href="@{/style.css}">
 </head>
 
+
 <body>
 
 <div class="container">
@@ -14,23 +15,118 @@
     <h1>To-Do Application</h1>
     <p class="subtitle">Organize your daily tasks efficiently</p>
 
-    <form th:action="@{/add}" th:object="${task}" method="post">
+    <!-- ================= COUNTERS ================= -->
 
-        <input
-                type="text"
-                th:field="*{title}"
-                placeholder="Enter a task..."
-                required>
+    <div class="task-counter">
 
-        <button class="add-btn" type="submit">
-            +
-        </button>
+        <div class="counter-box">
+            <h3>Total</h3>
+            <p th:text="${totalTasks}"></p>
+        </div>
 
-    </form>
+        <div class="counter-box">
+            <h3>Completed</h3>
+            <p th:text="${completedTasks}"></p>
+        </div>
+
+        <div class="counter-box">
+            <h3>Pending</h3>
+            <p th:text="${pendingTasks}"></p>
+        </div>
+
+    </div>
+
+
+    <!-- ================= ADD TASK ================= -->
+
+    <div class="section-card">
+
+        <h3 class="section-title">
+            Add New Task
+        </h3>
+
+        <form th:action="@{/add}" th:object="${task}" method="post">
+
+            <div class="form-group">
+
+                <input
+                        type="text"
+                        th:field="*{title}"
+                        placeholder="Enter task..."
+                        required>
+
+                <input
+                        type="date"
+                        th:field="*{dueDate}"
+                        required>
+
+            </div>
+
+            <button class="add-btn" type="submit">
+                +
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- ================= SEARCH ================= -->
+
+    <div class="section-card">
+
+        <h3 class="section-title">
+            Search Tasks
+        </h3>
+
+        <div class="search-container">
+
+            <form th:action="@{/search}" method="get" class="search-form">
+
+                <input
+                        type="date"
+                        name="dueDate"
+                        th:value="${selectedDate}">
+
+                <select name="status">
+
+                    <option value="all"
+                            th:selected="${selectedStatus=='all'}">
+                        All Tasks
+                    </option>
+
+                    <option value="completed"
+                            th:selected="${selectedStatus=='completed'}">
+                        Completed
+                    </option>
+
+                    <option value="pending"
+                            th:selected="${selectedStatus=='pending'}">
+                        Pending
+                    </option>
+
+                </select>
+
+                <button type="submit" class="search-btn">
+                    Search
+                </button>
+
+                <a th:href="@{/}">
+                    <button type="button" class="clear-btn">
+                        Clear
+                    </button>
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
 
     <div th:if="${#lists.isEmpty(tasks)}">
         <p style="text-align:center;color:gray;">
-            No tasks available. Add your first task!
+            No tasks available.
         </p>
     </div>
 
@@ -41,25 +137,39 @@
             <a class="task"
                th:href="@{/toggle/{id}(id=${task.id})}">
 
-                <span
-                        th:style="${task.completed} ? 'text-decoration: line-through;color:gray;' : ''"
-                        th:text="${task.title}">
-                </span>
+                <div>
+
+                    <span
+                            th:style="${task.completed} ? 'text-decoration: line-through;color:gray;' : ''"
+                            th:text="${task.title}">
+                    </span>
+
+                    <br>
+
+                    <small style="color:gray;">
+                        📅 Due:
+                        <span th:text="${task.dueDate}"></span>
+                    </small>
+
+                </div>
 
             </a>
 
             <div class="action-buttons">
 
                 <a th:href="@{/edit/{id}(id=${task.id})}">
-                    <button class="edit-btn">
+                    <button type="button" class="edit-btn">
                         Edit
                     </button>
                 </a>
 
-                <a th:href="@{/delete/{id}(id=${task.id})}">
-                    <button class="delete-btn">
+                <a th:href="@{/delete/{id}(id=${task.id})}"
+                   onclick="return confirm('Are you sure you want to delete this task?');">
+
+                    <button type="button" class="delete-btn">
                         Delete
                     </button>
+
                 </a>
 
             </div>
@@ -75,5 +185,3 @@
 </div>
 
 </body>
-
-</html>

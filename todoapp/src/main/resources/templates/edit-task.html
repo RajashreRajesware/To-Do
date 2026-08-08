@@ -12,19 +12,27 @@
 
 <div class="container">
 
-    <h1>✏️ Edit Task</h1>
-
+    <h1>  Edit Task</h1>
     <form th:action="@{/update}" th:object="${task}" method="post">
 
         <input type="hidden" th:field="*{id}">
 
-        <input
-                type="text"
-                th:field="*{title}"
-                placeholder="Update your task..."
-                required>
+        <div class="form-group">
 
-        <button class="save-btn" type="submit">
+            <input
+                    type="text"
+                    th:field="*{title}"
+                    placeholder="Task title"
+                    required>
+
+            <input
+                    type="date"
+                    th:field="*{dueDate}"
+                    required>
+
+        </div>
+
+        <button type="submit" class="save-btn">
             Save
         </button>
 

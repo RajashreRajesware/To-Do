@@ -5,6 +5,7 @@ import com.example.todoapp.entity.Task;
 import com.example.todoapp.repository.TaskRepository;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
@@ -47,5 +48,45 @@ public class TaskService {
         return taskRepository.findById(id).orElse(null);
     }
 
+
+    public long getTotalTasks() {
+        return taskRepository.count();
+    }
+
+    public long getCompletedTasks() {
+        return taskRepository.countByCompleted(true);
+    }
+
+    public long getPendingTasks() {
+        return taskRepository.countByCompleted(false);
+    }
+
+
+    public List<Task> searchTasks(LocalDate dueDate, String status) {
+
+        if (dueDate == null) {
+
+            if ("completed".equals(status)) {
+                return taskRepository.findByCompleted(true);
+            }
+
+            if ("pending".equals(status)) {
+                return taskRepository.findByCompleted(false);
+            }
+
+            return taskRepository.findAll();
+        }
+
+
+        if ("completed".equals(status)) {
+            return taskRepository.findByDueDateAndCompleted(dueDate, true);
+        }
+
+        if ("pending".equals(status)) {
+            return taskRepository.findByDueDateAndCompleted(dueDate, false);
+        }
+
+        return taskRepository.findByDueDate(dueDate);
+    }
 }
 
